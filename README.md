@@ -47,29 +47,22 @@ apply confidence thresholds and flag uncertain predictions for human review.
 
 ## Architecture
 
-Raw Text Input
-│
-▼
-┌─────────────────┐
-│   Preprocessing  │  lowercase, remove URLs, punctuation, stopwords
-└─────────────────┘
-│
-▼
-┌─────────────────┐
-│  TF-IDF (1,2)   │  10,000 features, bigrams, sublinear TF, L2 norm
-└─────────────────┘
-│
-▼
-┌─────────────────┐
-│   SVC Classifier │  linear kernel, probability=True
-└─────────────────┘
-│
-▼
-┌─────────────────────────────────┐
-│  Prediction + Confidence Scores  │
-└─────────────────────────────────┘
-
----
+```
+Input Text
+    │
+    ▼
+[Preprocessing]
+    │  lowercase · remove URLs · remove punctuation · remove stopwords
+    ▼
+[TF-IDF Vectorizer]
+    │  max_features=10,000 · ngram_range=(1,2) · sublinear_tf=True
+    ▼
+[SVC Classifier]
+    │  kernel=linear · probability=True
+    ▼
+[Prediction + Confidence Scores]
+    │  predicted category · confidence · all 7 class probabilities
+```
 
 ## Dataset
 
@@ -107,13 +100,13 @@ due to 13x class imbalance — accuracy would favour the majority class (Normal)
 
 ## Project Structure
 
+```
 mental-health-triage-api/
-│
 ├── data/                          # Raw dataset (not committed)
 ├── notebooks/
 │   └── model_exploration.ipynb    # EDA + model comparison
 ├── src/
-│   ├── init.py
+│   ├── __init__.py
 │   ├── preprocess.py              # Text cleaning pipeline
 │   ├── train.py                   # Model training + comparison
 │   └── predict.py                 # Inference functions
@@ -122,8 +115,26 @@ mental-health-triage-api/
 ├── requirements.txt               # Dependencies
 ├── Dockerfile                     # Container definition
 └── README.md
+```
 
----
+## Architecture
+
+```
+Input Text
+    │
+    ▼
+[Preprocessing]
+    │  lowercase · remove URLs · remove punctuation · remove stopwords
+    ▼
+[TF-IDF Vectorizer]
+    │  max_features=10,000 · ngram_range=(1,2) · sublinear_tf=True
+    ▼
+[SVC Classifier]
+    │  kernel=linear · probability=True
+    ▼
+[Prediction + Confidence Scores]
+    │  predicted category · confidence · all 7 class probabilities
+```
 
 ## Quick Start
 
